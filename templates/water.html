@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Water Quality Monitoring</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<a href="/">🌾 AI GramRakshak</a>
+</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/about">About</a></li>
+<li><a href="/contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="dashboard-header">
+
+<h1>💧 Water Quality Monitoring</h1>
+
+<p>
+
+Analyze water quality using basic water parameters.
+
+</p>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>Enter Water Details</h2>
+
+<form id="waterForm">
+
+<input
+type="number"
+id="ph"
+placeholder="pH Value (0-14)"
+required>
+
+<input
+type="number"
+id="tds"
+placeholder="TDS (ppm)"
+required>
+
+<input
+type="number"
+id="turbidity"
+placeholder="Turbidity (NTU)"
+required>
+
+<input
+type="number"
+id="chlorine"
+placeholder="Chlorine (mg/L)"
+required>
+
+<button type="submit">
+
+Analyze Water
+
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Analysis Result</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>Water Status</h3>
+
+<h1 id="waterStatus">--</h1>
+
+</div>
+
+<div class="card">
+
+<h3>Quality Score</h3>
+
+<h1 id="score">--</h1>
+
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<h2>Recommendation</h2>
+
+<p id="waterAdvice">
+
+Submit values to receive recommendations.
+
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>AI GramRakshak</h2>
+
+<p>
+
+Water Quality Monitoring Module
+
+</p>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/water.js') }}"></script>
+
+</body>
+
+</html>

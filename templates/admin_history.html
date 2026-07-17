@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<a href="/">🌾 AI GramRakshak</a>
+</div>
+
+<ul>
+
+<li><a href="/">Website</a></li>
+<li><a href="/admin/logout">Logout</a></li>
+
+</ul>
+
+</nav>
+
+<section class="dashboard-header">
+
+<h1>Admin Dashboard</h1>
+
+<p>Manage AI GramRakshak Records</p>
+
+</section>
+
+<section>
+
+<div class="grid">
+
+<div class="card">
+<h2>{{ total_messages }}</h2>
+<p>Contact Messages</p>
+</div>
+
+<div class="card">
+<h2>{{ total_crop }}</h2>
+<p>Crop Predictions</p>
+</div>
+
+<div class="card">
+<h2>{{ total_water }}</h2>
+<p>Water Tests</p>
+</div>
+
+<div class="card">
+<h2>{{ total_health }}</h2>
+<p>Health Checks</p>
+</div>
+
+<div class="card">
+<h2>{{ total_disaster }}</h2>
+<p>Disaster Searches</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<div style="text-align:right;margin-bottom:15px;">
+
+<a href="/admin/export/contact">
+
+<button>
+
+📥 Export CSV
+
+</button>
+
+</a>
+
+</div>
+    
+<h2>📩 Contact Messages</h2>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Message</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for row in messages %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[3] }}</td>
+
+<td>{{ row[4] }}</td>
+
+<td>
+
+<a href="/admin/delete/contact/{{ row[0] }}">
+
+<button class="delete-btn">
+
+Delete
+
+</button>
+
+</a>
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+<section>
+
+<h2>🌾 Crop Predictions</h2>
+
+<table>
+
+<tr>
+
+<th>Disease</th>
+
+<th>Confidence</th>
+
+<th>Severity</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for row in crop %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}%</td>
+
+<td>{{ row[3] }}</td>
+
+<td>{{ row[5] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+<section>
+
+<h2>💧 Water History</h2>
+
+<table>
+
+<tr>
+
+<th>pH</th>
+
+<th>TDS</th>
+
+<th>Status</th>
+
+<th>Score</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for row in water %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[5] }}</td>
+
+<td>{{ row[6] }}</td>
+
+<td>{{ row[7] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+<section>
+
+<h2>❤️ Health History</h2>
+
+<table>
+
+<tr>
+
+<th>Prediction</th>
+
+<th>Advice</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for row in health %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }}</td>
+
+<td>{{ row[3] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+<section>
+
+<h2>🌦 Disaster History</h2>
+
+<table>
+
+<tr>
+
+<th>Village</th>
+
+<th>Temperature</th>
+
+<th>Risk</th>
+
+<th>Date</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for row in disaster %}
+
+<tr>
+
+<td>{{ row[1] }}</td>
+
+<td>{{ row[2] }} °C</td>
+
+<td>{{ row[5] }}</td>
+
+<td>{{ row[6] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</section>
+
+</body>
+
+</html>

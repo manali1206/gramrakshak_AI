@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI GramRakshak — Rural Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="scanline" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="brand">
+      <span class="brand__mark">GR</span>
+      <div class="brand__text">
+        <h1>AI GramRakshak</h1>
+        <p>Rural Intelligence Platform · गाँव का रक्षक</p>
+      </div>
+    </div>
+    <div class="status-strip" id="statusStrip">
+      <div class="status-strip__item" data-mod="crop"><span class="dot"></span>CROP-01</div>
+      <div class="status-strip__item" data-mod="disaster"><span class="dot"></span>SKY-02</div>
+      <div class="status-strip__item" data-mod="water"><span class="dot"></span>AQUA-03</div>
+      <div class="status-strip__item" data-mod="health"><span class="dot"></span>HLTH-04</div>
+    </div>
+  </div>
+</header>
+
+<main class="grid">
+
+  <!-- CROP DISEASE DETECTION -->
+  <section class="panel" id="panel-crop">
+    <div class="panel__tag">CROP-01</div>
+    <h2 class="panel__title">Crop Disease Detection</h2>
+    <p class="panel__desc">Upload a photo of a leaf to screen for common disease and deficiency patterns.</p>
+
+    <form id="cropForm" class="panel__form">
+      <label class="dropzone" id="cropDrop" for="cropFile">
+        <input type="file" id="cropFile" name="image" accept="image/*" hidden>
+        <img id="cropPreview" class="dropzone__preview" hidden alt="Leaf preview">
+        <span class="dropzone__label">Tap to select or drop a leaf photo</span>
+      </label>
+      <button type="submit" class="btn">Analyze Leaf</button>
+    </form>
+
+    <div class="result" id="cropResult" hidden>
+      <div class="result__headline">
+        <span class="badge" id="cropBadge">—</span>
+        <span class="result__label" id="cropLabel">—</span>
+      </div>
+      <div class="meter"><div class="meter__fill" id="cropConfidenceBar"></div></div>
+      <p class="meter__caption">Confidence: <span id="cropConfidence">—</span>%</p>
+      <p class="result__advice" id="cropAdvice"></p>
+      <div class="readout" id="cropDist"></div>
+    </div>
+  </section>
+
+  <!-- DISASTER ALERTS -->
+  <section class="panel" id="panel-disaster">
+    <div class="panel__tag">SKY-02</div>
+    <h2 class="panel__title">Disaster Alerts</h2>
+    <p class="panel__desc">Check current weather risk for your village — floods, heatwaves, storms.</p>
+
+    <form id="disasterForm" class="panel__form panel__form--inline">
+      <input type="text" id="villageInput" placeholder="Enter village / town name" required>
+      <button type="submit" class="btn">Check Risk</button>
+    </form>
+
+    <div class="result" id="disasterResult" hidden>
+      <div class="result__headline">
+        <span class="badge" id="disasterBadge">—</span>
+        <span class="result__label" id="disasterVillage">—</span>
+      </div>
+      <div class="readout" id="disasterReading"></div>
+      <ul class="alert-list" id="disasterAlerts"></ul>
+      <p class="timestamp" id="disasterTime"></p>
+    </div>
+  </section>
+
+  <!-- WATER QUALITY -->
+  <section class="panel" id="panel-water">
+    <div class="panel__tag">AQUA-03</div>
+    <h2 class="panel__title">Water Quality Monitoring</h2>
+    <p class="panel__desc">Enter test-strip or sensor readings to screen drinking water safety.</p>
+
+    <form id="waterForm" class="panel__form panel__form--grid">
+      <label>pH<input type="number" step="0.1" id="waterPh" placeholder="7.0" required></label>
+      <label>TDS (mg/L)<input type="number" step="1" id="waterTds" placeholder="300" required></label>
+      <label>Turbidity (NTU)<input type="number" step="0.1" id="waterTurbidity" placeholder="2" required></label>
+      <label>Chlorine (mg/L)<input type="number" step="0.01" id="waterChlorine" placeholder="0.3" required></label>
+      <button type="submit" class="btn btn--span">Assess Water</button>
+    </form>
+
+    <div class="result" id="waterResult" hidden>
+      <div class="result__headline">
+        <span class="badge" id="waterBadge">—</span>
+        <span class="result__label" id="waterStatus">—</span>
+      </div>
+      <div class="meter"><div class="meter__fill" id="waterScoreBar"></div></div>
+      <p class="meter__caption">Safety score: <span id="waterScore">—</span>/100</p>
+      <ul class="alert-list" id="waterIssues"></ul>
+    </div>
+  </section>
+
+  <!-- HEALTH SYMPTOM CHECKER -->
+  <section class="panel" id="panel-health">
+    <div class="panel__tag">HLTH-04</div>
+    <h2 class="panel__title">Health Symptom Checker</h2>
+    <p class="panel__desc">Select symptoms to screen possible causes and urgency. Not a diagnosis.</p>
+
+    <form id="healthForm" class="panel__form">
+      <div class="checkgrid" id="symptomGrid">
+        <label><input type="checkbox" value="fever"> Fever</label>
+        <label><input type="checkbox" value="chills"> Chills</label>
+        <label><input type="checkbox" value="sweating"> Sweating</label>
+        <label><input type="checkbox" value="body_ache"> Body ache</label>
+        <label><input type="checkbox" value="headache"> Headache</label>
+        <label><input type="checkbox" value="cough"> Cough</label>
+        <label><input type="checkbox" value="sore_throat"> Sore throat</label>
+        <label><input type="checkbox" value="runny_nose"> Runny nose</label>
+        <label><input type="checkbox" value="breathlessness"> Breathlessness</label>
+        <label><input type="checkbox" value="chest_pain"> Chest pain</label>
+        <label><input type="checkbox" value="diarrhea"> Diarrhea</label>
+        <label><input type="checkbox" value="vomiting"> Vomiting</label>
+        <label><input type="checkbox" value="stomach_pain"> Stomach pain</label>
+        <label><input type="checkbox" value="skin_rash"> Skin rash</label>
+        <label><input type="checkbox" value="itching"> Itching</label>
+      </div>
+      <button type="submit" class="btn">Check Symptoms</button>
+    </form>
+
+    <div class="result" id="healthResult" hidden>
+      <div class="result__headline">
+        <span class="badge" id="healthBadge">—</span>
+        <span class="result__label">Screening result</span>
+      </div>
+      <div id="healthConditions"></div>
+      <p class="disclaimer" id="healthDisclaimer"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>Built for AI Festival · AI GramRakshak — offline-first rural intelligence, demo build</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

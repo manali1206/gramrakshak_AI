@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin Login</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<a href="/">🌾 AI GramRakshak</a>
+</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+
+<li><a href="/about">About</a></li>
+
+<li><a href="/contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="dashboard-header">
+
+<h1>Admin Login</h1>
+
+<p>Authorized Access Only</p>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<form method="POST">
+
+<input
+type="text"
+name="username"
+placeholder="Username"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+{% if error %}
+
+<h3 style="color:red;text-align:center;margin-top:20px;">
+
+{{ error }}
+
+</h3>
+
+{% endif %}
+
+</div>
+
+</section>
+
+</body>
+
+</html>

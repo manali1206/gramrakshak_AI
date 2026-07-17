@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Contact | AI GramRakshak</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+<a href="/">🌾 AI GramRakshak</a>
+</div>
+
+<ul>
+
+<li><a href="/">Home</a></li>
+<li><a href="/dashboard">Dashboard</a></li>
+<li><a href="/about">About</a></li>
+<li><a href="/contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+<section class="dashboard-header">
+
+<h1>Contact Us</h1>
+
+<p>
+
+We'd love to hear your feedback and suggestions.
+
+</p>
+
+</section>
+
+<section>
+
+<div class="card">
+
+<form method="POST">
+
+<input
+type="text"
+name="name"
+placeholder="Full Name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Email Address"
+required>
+
+<textarea
+name="message"
+rows="6"
+placeholder="Your Message"
+required></textarea>
+
+<button type="submit">
+
+Send Message
+
+</button>
+
+</form>
+
+{% if success %}
+
+<div class="result">
+
+<h2>{{ success }}</h2>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</section>
+
+<section>
+
+<h2>Contact Information</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>📧 Email</h3>
+
+<p>
+
+support@gramrakshak.ai
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📞 Phone</h3>
+
+<p>
+
++91 XXXXX XXXXX
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>📍 Location</h3>
+
+<p>
+
+India
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🌐 Availability</h3>
+
+<p>
+
+Monday - Saturday
+
+9:00 AM – 6:00 PM
+
+</p>
+
+</div>
